@@ -1,3 +1,61 @@
+# Vapor Core 💨⚡
+
+**High-Speed Data Serialization & Lightweight Caching Utilities**  
+*Part of the [ChelseaWoods](https://github.com/chichi-lyman/ChelseaWoods) ecosystem by [@chichi-lyman](https://github.com/chichi-lyman)*
+
+---
+
+## 📌 Overview
+`vapor-core` is a high-performance utility library optimized for speed and minimal memory footprint. It supplies fast serialization wrappers, caching mechanisms, and lightweight data structures used across high-frequency agent event loops.
+
+---
+
+## ⚙️ Core Architecture & Modules
+
+| Module | File Path | Operational Focus |
+| :--- | :--- | :--- |
+| **`Fast Serializer`** | `serializer.py` | Rapid JSON/binary packaging for real-time agent message passing. |
+| **`Memory Cache`** | `cache.py` | In-memory key-value store with automatic Time-To-Live (TTL) expiration. |
+| **`Buffer Pool`** | `buffer.py` | Pre-allocated memory buffers to reduce garbage collection overhead during heavy tasks. |
+
+---
+
+## 🚀 Starter Caching Module (`cache.py`)
+
+Here is a core script to place inside your `vapor-core` repository to handle high-speed in-memory caching:
+
+```python
+import time
+from datetime import datetime
+
+class VaporMemoryCache:
+    def __init__(self):
+        self.store = {}
+
+    def set(self, key, value, ttl_seconds=60):
+        expiry = time.time() + ttl_seconds
+        self.store[key] = {"value": value, "expiry": expiry}
+        print(f"[Vapor Cache] Stored key '{key}' with TTL {ttl_seconds}s.")
+
+    def get(self, key):
+        item = self.store.get(key)
+        if not item:
+            return None
+        
+        if time.time() > item["expiry"]:
+            print(f"[Vapor Cache] Key '{key}' expired. Evicting from memory.")
+            del self.store[key]
+            return None
+            
+        return item["value"]
+
+if __name__ == "__main__":
+    cache = VaporMemoryCache()
+    cache.set("active_node_count", 15, ttl_seconds=10)
+    
+    print(" -> Retrieved Node Count:", cache.get("active_node_count"))
+
+
 # vapor-core
 
 Advanced multi-agent orchestration and sovereign intelligence framework, developed by Chelsea Lyman.
